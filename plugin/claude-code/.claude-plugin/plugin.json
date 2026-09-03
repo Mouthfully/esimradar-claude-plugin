@@ -9,6 +9,6 @@
   },
   "homepage": "https://esimradar.com",
   "repository": "https://github.com/Mouthfully/esimradar-claude-plugin",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "keywords": ["esim", "travel", "roaming", "mobile-data", "comparison", "mcp"]
 }

@@ -67,3 +67,9 @@ reader compares and buys.
 
 Privacy policy: <https://esimradar.com/privacy>.
 Terms: <https://esimradar.com/terms>.
+
+## Licence
+
+MIT, in `LICENSE`. It covers this plugin: the manifest, the skill and this file.
+It does not cover esimradar.com, the catalogue the tools read, or the service
+behind them, which are not distributed here and are not MIT.
