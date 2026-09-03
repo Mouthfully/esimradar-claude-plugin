@@ -1,0 +1,25 @@
+{
+  "name": "esimradar",
+  "description": "Travel eSIM comparison for Claude Code, from the eSIMradar catalogue.",
+  "owner": {
+    "name": "eSIMradar",
+    "url": "https://esimradar.com"
+  },
+  "plugins": [
+    {
+      "name": "esimradar",
+      "source": "./plugin/claude-code",
+      "displayName": "eSIMradar",
+      "description": "Compare travel eSIM data plans from 69 providers across 234 destinations. Search by destination, data allowance, trip length, price and features; read coverage, fair-use limits and provider standing.",
+      "author": {
+        "name": "eSIMradar",
+        "url": "https://esimradar.com"
+      },
+      "homepage": "https://esimradar.com",
+      "repository": "https://github.com/Mouthfully/esimradar-claude-plugin",
+      "license": "UNLICENSED",
+      "category": "Travel",
+      "keywords": ["esim", "travel", "roaming", "mobile-data", "comparison", "mcp"]
+    }
+  ]
+}
