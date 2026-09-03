@@ -3,18 +3,52 @@
 Compare travel eSIM data plans from 69 providers across 234 destinations, from
 inside Claude Code.
 
-The plugin is a thin wrapper: it registers the eSIMradar MCP server at
-`https://esimradar.com/mcp` and ships one skill that tells Claude when to reach
-for it and how to present what comes back. There is nothing to install, nothing
-to run locally, and no credentials. The server is unauthenticated and every tool
-is read-only.
-
-## Install
+Ask for a trip and you get a ranked shortlist with the data allowance, validity,
+total price in USD and price per gigabyte, plus the detail that actually decides
+a purchase: fair-use throttling, whether the allowance is per day, activation,
+identity checks, and which other countries a regional plan covers.
 
 ```
 /plugin marketplace add Mouthfully/esimradar-claude-plugin
 /plugin install esimradar@esimradar
 ```
+
+## About eSIMradar
+
+[esimradar.com](https://esimradar.com) is a comparison site for prepaid travel
+eSIMs: the data plans a traveller buys for a trip rather than a contract with a
+home carrier. Prices are rebuilt from provider catalogues continuously, so a
+destination page reflects what the provider is charging now rather than what it
+charged when somebody last wrote an article.
+
+Two things shape how it works. **Results are ranked over the whole catalogue**
+for a destination rather than a promoted subset, and **no single provider is
+allowed to occupy a shortlist**. Where a commercial relationship does influence
+what the site puts forward, it is disclosed on the page it affects and again in
+[how we rank](https://esimradar.com/ranking).
+
+| | |
+|---|---|
+| [Destinations](https://esimradar.com/country) | Every country we cover, with what data costs there |
+| [Providers](https://esimradar.com/provider) | Coverage, catalogue size, reader reviews and what we have verified |
+| [Unlimited plans](https://esimradar.com/unlimited) | Where truly unlimited data exists, and what the fair-use limits are |
+| [Compare](https://esimradar.com/compare) | Providers head to head |
+| [Vouchers](https://esimradar.com/vouchers) | Current discount codes |
+| [How we rank](https://esimradar.com/ranking) | The ordering rules, in full |
+| [FAQ](https://esimradar.com/faq) | eSIM basics, and the questions worth asking before buying |
+| [About](https://esimradar.com/about) | Who runs it and how it makes money |
+| [Blog](https://esimradar.com/blog) | Destination guides and pricing analysis |
+
+Been somewhere with an eSIM? [Write a review](https://esimradar.com/write-review).
+Reviews are moderated before they appear, so nothing publishes automatically.
+
+## What this repository is
+
+The Claude Code plugin, and nothing else. It is a thin wrapper: it registers
+the eSIMradar MCP server at `https://esimradar.com/mcp` and ships one skill that
+tells Claude when to reach for it and how to present what comes back. There is
+nothing to build, nothing to run locally, and no credentials. The server is
+unauthenticated and every tool is read-only.
 
 To try it without installing, from a clone of this repository:
 
@@ -22,7 +56,7 @@ To try it without installing, from a clone of this repository:
 claude --plugin-dir ./plugin/claude-code
 ```
 
-## What you get
+### The tools
 
 Four read-only tools, namespaced `mcp__esimradar__*`:
 
@@ -45,7 +79,7 @@ Which eSIM covers Japan, Korea and Taiwan on one plan?
 Is Airalo any good? How many countries do they cover?
 ```
 
-## Two things worth knowing
+### Two things worth knowing
 
 **Results rank over the whole catalogue.** The website opens a destination on a
 Recommended tab narrowed to commercial partners, disclosed in six places with
@@ -57,6 +91,28 @@ instead.
 a correct answer for a five-day trip. Sort by `days` if you want the shortest
 thing that fits.
 
+## Using it without this plugin
+
+The MCP server is open, so any MCP client can use it directly. It speaks
+streamable HTTP, needs no key, and writes nothing:
+
+```
+claude mcp add --transport http esimradar https://esimradar.com/mcp
+```
+
+The site also publishes [llms.txt](https://esimradar.com/llms.txt), and
+destination, provider, region and blog pages each have a Markdown twin for
+agents that would rather read prose than HTML. Add `.md` under `/md`, as in
+[/md/country/japan.md](https://esimradar.com/md/country/japan.md), and the
+ordering matches the page it mirrors rather than being a second ranking.
+
+## For eSIM providers
+
+If you sell travel eSIMs and want your catalogue listed, see
+[get listed](https://esimradar.com/get-listed) for what that involves and
+[the API](https://esimradar.com/developers) for the versioned interface that
+registers a provider and pushes a catalogue.
+
 ## Disclosure
 
 eSIMradar earns affiliate commission when a reader buys through the site. That
@@ -67,6 +123,7 @@ reader compares and buys.
 
 Privacy policy: <https://esimradar.com/privacy>.
 Terms: <https://esimradar.com/terms>.
+Cookies: <https://esimradar.com/cookies>.
 
 ## Licence
 
