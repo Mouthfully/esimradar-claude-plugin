@@ -1,6 +1,7 @@
 {
   "mcpServers": {
     "esimradar": {
+      "type": "http",
       "url": "https://esimradar.com/mcp"
     }
   }

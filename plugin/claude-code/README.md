@@ -1,6 +1,6 @@
 # eSIMradar for Claude Code
 
-Compare travel eSIM data plans from 69 providers across 234 destinations, from
+Compare prepaid travel eSIM data plans for almost any country or region, from
 inside Claude Code.
 
 Ask for a trip and you get a ranked shortlist with the data allowance, validity,
@@ -17,12 +17,11 @@ identity checks, and which other countries a regional plan covers.
 
 [esimradar.com](https://esimradar.com) is a comparison site for prepaid travel
 eSIMs: the data plans a traveller buys for a trip rather than a contract with a
-home carrier. Prices are rebuilt from provider catalogues continuously, so a
-destination page reflects what the provider is charging now rather than what it
-charged when somebody last wrote an article.
+home carrier. Prices come from the providers' own catalogues and are published
+weekly, so check the final price on the provider's page before you buy.
 
-Two things shape how it works. **Results are ranked over the whole catalogue**
-for a destination rather than a promoted subset, and **no single provider is
+Two things shape how it works. **Results for a country are ranked over
+everything we list there** rather than a promoted subset, and **no single provider is
 allowed to occupy a shortlist**. Where a commercial relationship does influence
 what the site puts forward, it is disclosed on the page it affects and again in
 [how we rank](https://esimradar.com/ranking).
@@ -58,14 +57,14 @@ claude --plugin-dir ./plugin/claude-code
 
 ### The tools
 
-Four read-only tools, namespaced `mcp__esimradar__*`:
+Four read-only tools:
 
 | Tool | Answers |
 |---|---|
 | `search_esim_plans` | A ranked shortlist for a destination, with allowance, validity, total price in USD and price per GB. |
 | `get_destination_overview` | What data costs in a country or region: plan and provider counts, cheapest entry price, median price per GB, whether unlimited exists. |
 | `get_esim_plan` | The detail behind one plan: fair-use throttling, per-day allowances, activation model, identity checks, roaming carriers, other countries covered. |
-| `get_esim_provider` | A provider's coverage, catalogue size, reader reviews and how much of it we have verified. |
+| `get_esim_provider` | A provider's coverage, catalogue size, reader reviews and how much of it we have verified. Only providers we have an affiliate relationship with have a profile. |
 
 Plus the `compare-esim-plans` skill, which routes between them and carries the
 presentation rules.
@@ -79,17 +78,23 @@ Which eSIM covers Japan, Korea and Taiwan on one plan?
 Is Airalo any good? How many countries do they cover?
 ```
 
-### Two things worth knowing
+### Three things worth knowing
 
-**Results rank over the whole catalogue.** The website opens a destination on a
+**Country results rank over everything we list.** The website opens a destination on a
 Recommended tab narrowed to commercial partners, disclosed in six places with
 three sorts that carry everything. None of that disclosure survives into a chat
-reply, so these tools deliberately rank over everything the destination carries
-instead.
+reply, so for a country these tools deliberately rank over everything instead. A large
+region such as Asia is the exception: its list is cut to 5,000 plans, and
+providers we recommend, most of them partners, are sure of more places in it.
 
 **`dataGb` and `durationDays` are floors, not equalities.** A thirty-day plan is
-a correct answer for a five-day trip. Sort by `days` if you want the shortest
-thing that fits.
+a correct answer for a five-day trip. Sorting by `days` puts the longest plans
+first.
+
+**A missing fact reads as a no.** `fiveG`, `hotspot`, `topup` and
+`requiresIdCheck` are true only where the provider states it. A false can mean
+that the provider says nothing, so check its page when one of them decides the
+purchase.
 
 ## Using it without this plugin
 
@@ -116,8 +121,9 @@ registers a provider and pushes a catalogue.
 ## Disclosure
 
 eSIMradar earns affiliate commission when a reader buys through the site. That
-relationship decides which plans the website puts forward on one of its tabs. It
-never orders the results these tools return. No tool completes a purchase or
+relationship decides which plans the website puts forward on one of its tabs, and
+gives those providers more places in the list of a large region. It never decides
+the order of the results these tools return. No tool completes a purchase or
 holds payment details: every plan links to its page on esimradar.com, where the
 reader compares and buys.
 
@@ -128,5 +134,5 @@ Cookies: <https://esimradar.com/cookies>.
 ## Licence
 
 MIT, in `LICENSE`. It covers this plugin: the manifest, the skill and this file.
-It does not cover esimradar.com, the catalogue the tools read, or the service
+It does not cover the eSIMradar name and logo, esimradar.com, the catalogue the tools read, or the service
 behind them, which are not distributed here and are not MIT.
