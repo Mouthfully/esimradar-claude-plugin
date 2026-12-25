@@ -34,7 +34,7 @@ Apps that can show cards draw it like this:
 when a day ends, the hotspot limit, the top speed, the networks, calls and texts. What
 the provider does not state is named, not guessed:
 
-![A card for one plan with its price, its details in rows, a line that lists what the provider does not state, and the day it was last checked](images/plan.png)
+![A card for one plan with its price, its details in rows, and a line that lists what the provider does not state](images/plan.png)
 
 **Every plan has a link** to its page on esimradar.com, where you can compare it with
 the others.
@@ -130,7 +130,7 @@ section about questions that come from assistants.
 - **"Not stated" is not a no.** It means that we do not know. Check the provider's page
   when that fact decides your purchase.
 - **A provider's rules carry the day they were checked.** They are its own rules and
-  can change.
+  can change. For partners we also read their websites, so more is known about them.
 
 ## About eSIMradar, and how it earns money
 

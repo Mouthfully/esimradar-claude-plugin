@@ -118,3 +118,5 @@ If asked for more:
   plans by rank, the lowest prices and an equal share from every provider.
 - The website is different: its Recommended tab shows partners' plans, and a commission
   can lift a plan a little there. The links lead to that website.
+- For partners eSIMradar also reads the provider's website, so `get_esim_provider`
+  knows more about them. That adds facts to an answer about that provider, nothing else.
