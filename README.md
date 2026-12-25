@@ -9,9 +9,9 @@ and filter it by data, days, budget, 5G, hotspot, calls and more. Then ask about
 plan or one provider, and Claude tells you what is known and what the provider does
 not say.
 
-**Payment plays no part in the answers.** Which plans appear, and in which order, is
-decided by price, data, days and what you asked for, over every provider we list. We
-may earn a commission when you buy through our site. More on that
+**Payment plays no part in which plans you see or in their order.** That is decided by
+price, data, days and what you asked for, over every provider we list. We may earn a
+commission when you buy through our site. More on that
 [below](#about-esimradar-and-how-it-earns-money).
 
 ## What an answer looks like
@@ -26,7 +26,7 @@ may earn a commission when you buy through our site. More on that
 | Most data for up to 50% more | Bzzsim, 3 GB a day, 10 days | 30 GB | $6.89 |
 | Lowest price for unlimited data | eSIM Sepeti, 10 days | No daily limit stated | $5.59 |
 
-Apps that can show cards draw it like this:
+In Claude Code you read this as text. An app that can show cards may draw it like this:
 
 ![A card for Japan, 10 days, at least 20 GB, with three plans side by side: lowest price, more data and unlimited, each with its price and provider](images/trip.png)
 
@@ -60,7 +60,7 @@ In Claude Code you can also start the skill yourself:
 
 ## Install it in Claude Code
 
-This repository installs in Claude Code. Type these two lines in Claude Code, one after the other:
+Type these two lines in Claude Code, one after the other:
 
 ```
 /plugin marketplace add Mouthfully/esimradar-claude-plugin
@@ -98,8 +98,8 @@ anything.
 | `search_esim_plans` | A ranked short list for a country or region: data, days, total price in USD and price per gigabyte. Filters: data, days, budget, unlimited, 5G, hotspot, top-up, no ID check, instant activation, calls and texts. |
 | `get_esim_plan` | Everything known about one plan, and what its provider does not state. |
 | `get_destination_overview` | What data costs in a country or region: number of plans and providers, lowest price, median price per gigabyte, and whether unlimited plans exist. |
-| `get_esim_provider` | One provider: countries, number of plans, reader reviews, and what is known about refunds, support, moving to a new phone and ways to pay. Works for every provider we list. |
-| `get_esim_voucher_codes` | Codes that providers gave us, only when you ask for one. |
+| `get_esim_provider` | One provider: countries, number of plans, reader reviews, and what is known about refunds, support, moving to a new phone and ways to pay, with its voucher code if it gave us one. Works for every provider we list. |
+| `get_esim_voucher_codes` | The codes that providers gave us, for one provider or for all. For when you ask for a code. |
 
 ## What is sent, and what is not
 
@@ -119,10 +119,11 @@ section about questions that come from assistants.
   older price comes with the day it was last confirmed. Check the final price on the
   provider's page before you buy.
 - **For a country, every plan we list there is searched.** In a list, one provider
-  cannot fill the first places while others have matching plans.
+  cannot fill the first places while others have matching plans. A trip leaves out plans
+  that renew by themselves, and old prices while there are current ones.
 - **For a region such as Asia, a part is searched:** the best plans by rank, the
-  lowest prices and an equal share from every provider. The answer says how many. When
-  you know the countries, name them.
+  lowest prices and an equal share from every provider. A list or a trip says how many.
+  When you know the countries, name them.
 - **"Unlimited" often slows down.** Many unlimited plans are fast up to an amount per
   day and slower after that. Claude tells you the amount where the provider states it.
 - **Data and days are minimums.** A plan for thirty days is a correct answer for a
@@ -130,7 +131,8 @@ section about questions that come from assistants.
 - **"Not stated" is not a no.** It means that we do not know. Check the provider's page
   when that fact decides your purchase.
 - **A provider's rules carry the day they were checked.** They are its own rules and
-  can change. For partners we also read their websites, so more is known about them.
+  can change. For our partners, the providers that pay us a commission, we also
+  read their websites, so more is known about them.
 
 ## About eSIMradar, and how it earns money
 
@@ -138,14 +140,16 @@ section about questions that come from assistants.
 does not sell eSIMs. Every plan links to its page on esimradar.com, and from there
 to the provider that sells it. Nothing can be bought through this plugin.
 
-**We earn a commission** when someone buys from some of these providers through our
-site. For the answers you get here that changes nothing: it does not decide which plans
-or providers appear, nor their order, nor who wins a tie.
+**We earn a commission** when someone buys from one of our partners through our site.
+For the answers you get here that changes nothing: it does not decide which plans are
+found, nor their order, nor who wins a tie. What payment can do is end a listing: a
+partner that does not pay its invoice can be removed, as our
+[terms for providers](https://esimradar.com/get-listed/terms) say.
 
-Our website works differently. Its Recommended tab shows plans from partners, and a
-commission can lift a plan a little there. The site says so where it happens, and in
-[how we rank](https://esimradar.com/ranking). The pages that these answers link to are
-pages of that website.
+Our website works differently. It shows ads, its Recommended tab shows plans from
+partners, and commercial relationships affect what comes first there. The site explains
+this in [how we rank](https://esimradar.com/ranking). The links in these answers lead to
+that website.
 
 ## Questions and problems
 

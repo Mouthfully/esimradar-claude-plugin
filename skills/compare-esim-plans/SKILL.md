@@ -30,18 +30,25 @@ put a prefix with `esimradar` in it before each name.
 ## Planning a trip
 
 `plan_esim_trip` takes `destinations` (one to four), `days`, and `dataGb` or
-`dataNeed` (`light`, `standard`, `heavy`).
+`dataNeed`: `light` is at least 1 GB for the whole trip, `standard` 5 GB, `heavy` 20 GB.
+It also takes the `features` listed under the next heading.
 
 - It returns up to three plans: the lowest price with enough data, more data for up to
   50% more, and the cheapest unlimited plan with no daily limit stated. Each has a
   `reason`. Give it, so the user can see why the plan is there.
 - Name every country of the trip. Each plan returned then works in all of them. A
   region cannot be combined with another place: name its countries instead.
+- "Somewhere in Europe" is one region on its own. Its plans may leave countries out, so
+  say so, and check `alsoCovers` in `get_esim_plan` once the countries are known.
+- Five countries or more: ask for the four longest stays, then check the others in
+  `alsoCovers`. The list is empty for global plans, and when it could not be read: then
+  send the user to the plan's page.
 - `tripDataGb` is what the plan gives at full speed over the trip. Null means that the
   provider states no daily limit, which is not a promise that there is none.
 - When the user gave no amount of data, the answer assumes one. Say which, and offer to
   search again with another.
-- It has no budget filter. For a budget, use `search_esim_plans` with `maxPriceUsd`.
+- It has no budget filter. For one country, use `search_esim_plans` with
+  `maxPriceUsd`. For several, compare the prices of the picks with the budget.
 - No plan at all? Ask again for each country on its own, or with less data or fewer
   features, and say what you changed.
 
@@ -58,7 +65,10 @@ put a prefix with `esimradar` in it before each name.
   results, `false` can also mean "not stated".
 - `sort` is `value` (the default), `cheapest`, `data` or `days`. `value` ranks on the
   price per usable GB, so it favours large plans. For a small budget use `cheapest`,
-  and always pass `durationDays` with it, or one-day plans come first.
+  and pass `durationDays` with it, or one-day plans come first. No trip length given?
+  Ask, or assume one and say which.
+- No provider gets more than two of the first six places while others match, so a list
+  sorted by price is not strictly in price order.
 - `dataGb` and `durationDays` are **floors, not equalities**. A thirty-day plan is a
   correct answer for a five-day trip. Sorting by `days` puts the **longest** first.
 - Unlimited plans pass every `dataGb` floor. Multiply the daily amount at full speed
@@ -85,6 +95,7 @@ provider eSIMradar lists.
   rules, with the day they were checked. For many providers little is known. Say that
   it is not known, never that the provider has no such rule.
 - `trustTier` is not a quality score. Do not quote it as praise.
+- When the answer holds a voucher code, mention it only if it helps the user.
 - A provider that is not listed is simply not listed. That says nothing about it.
 
 ## Presenting the answer
@@ -98,17 +109,19 @@ provider eSIMradar lists.
   speed, and whether the plan renews and bills by itself.
 - **Read the title of a plan.** If it names an island, a city or one part of the
   country, say so and do not recommend it for the whole country.
-- **Quote the honest total.** `matched` and `catalogueTotal` say how many plans the
-  short list was chosen from.
+- **Say how many plans matched** (`matched`), so the short list is not taken for all
+  there is.
 - **Lead with the total price** for a trip, and with price per GB when comparing a list.
   `pricePerGbUsd` is null on unlimited plans, which is correct.
+- **A voucher code with `hasConditions`** has terms the user must read, on the page in
+  `url`.
 - **Link every plan to its page on esimradar.com.** Each result carries a `url`.
 - **Do not present this as a way to buy an eSIM in the conversation.** The user compares
   on esimradar.com and buys from the provider.
 
 ## Disclosure
 
-When you recommend or link a plan, add one short line: eSIMradar may earn a commission
+When you recommend or link a plan, or give a voucher code, add one short line: eSIMradar may earn a commission
 when someone buys through its site, and that plays no part in which plans are returned
 or in their order.
 
@@ -116,7 +129,8 @@ If asked for more:
 
 - A country is searched in full. For a region such as Asia a part is searched: the best
   plans by rank, the lowest prices and an equal share from every provider.
-- The website is different: its Recommended tab shows partners' plans, and a commission
-  can lift a plan a little there. The links lead to that website.
+- The website is different: its Recommended tab shows partners' plans, and commercial
+  relationships affect what comes first there. The links lead to that website.
 - For partners eSIMradar also reads the provider's website, so `get_esim_provider`
-  knows more about them. That adds facts to an answer about that provider, nothing else.
+  knows more about them, and links to a page of their own. For other providers the link
+  goes to the list of partners, so do not present it as the provider's page.
