@@ -1,8 +1,8 @@
 {
   "name": "esimradar",
   "displayName": "eSIMradar",
-  "version": "1.1.0",
-  "description": "Compare prepaid travel eSIM data plans for almost any country or region. Search by destination, data, trip length, price and features, then check what a plan covers and when it slows down.",
+  "version": "1.2.0",
+  "description": "Compare prepaid travel eSIM data plans for a trip, a country or a region. Get up to three plans for your trip, see what each provider does not state, and check a provider's refunds and support.",
   "author": {
     "name": "eSIMradar",
     "url": "https://esimradar.com"

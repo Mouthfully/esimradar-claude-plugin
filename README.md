@@ -3,59 +3,54 @@
 Compare prepaid travel eSIM data plans for almost any country or region, without
 leaving your conversation with Claude.
 
-Say where you are going, for how long and what you need data for. You get a short
-ranked list with the data, the days, the total price in USD and the price per
-gigabyte. Then ask about one plan, and Claude reads the details that decide a
-purchase: when an unlimited plan slows down, whether the data is counted per day,
-when the days start, and which countries it covers.
+Say where you are going, for how long and what you need data for. You get up to three
+plans that last the whole trip, each with the rule that chose it. Or ask for a list,
+and filter it by data, days, budget, 5G, hotspot, calls and more. Then ask about one
+plan or one provider, and Claude tells you what is known and what the provider does
+not say.
+
+**Payment plays no part in the answers.** Which plans appear, and in which order, is
+decided by price, data, days and what you asked for, over every provider we list. We
+may earn a commission when you buy through our site. More on that
+[below](#about-esimradar-and-how-it-earns-money).
 
 ## What an answer looks like
 
-**You ask:** "Find me an eSIM for two weeks in Japan with at least 10 GB. I need 5G
-and I want to share it with my laptop."
+**You ask:** "I'm in Japan for 10 days and need about 20 GB."
 
-**Claude searches** and comes back with a list like this one, from the live server on
-25 December 2026. It adds the honest total: these are 6 of 2,402 plans that match,
-out of 21,370 listed for Japan.
+**Claude answers** with up to three plans, here from the catalogue of 25 December 2026:
 
-| Provider | Data | Valid for | Total price | Price per GB |
-|---|---|---|---|---|
-| Bzzsim | 2 GB a day, 60 GB in total | 30 days | $15.39 | $0.26 |
-| Bzzsim | 1 GB a day, 30 GB in total | 30 days | $7.93 | $0.26 |
-| Sigma Mobile | 2 GB a day, 60 GB in total | 30 days | $22.95 | $0.38 |
-| Sigma Mobile | 2 GB a day, 38 GB in total | 19 days | $15.00 | $0.39 |
-| VoyaTap | 50 GB | 25 days | $20.99 | $0.42 |
-| onesim | 10 GB | 30 days | $4.27 | $0.43 |
+| Why this one | Plan | Data for the trip | Total price |
+|---|---|---|---|
+| Lowest price for at least 20 GB | Bzzsim, 2 GB a day, 10 days | 20 GB | $5.39 |
+| Most data for up to 50% more | Bzzsim, 3 GB a day, 10 days | 30 GB | $6.89 |
+| Lowest price for unlimited data | eSIM Sepeti, 10 days | No daily limit stated | $5.59 |
 
-**Claude also says what is not certain.** Here: the two Sigma Mobile prices were last
-confirmed on 2 December, and onesim does not say whether it checks your ID.
+Apps that can show cards draw it like this:
 
-**Then you ask about one plan**, and Claude looks up when its days start, whether the
-data is counted per day and whether it renews by itself.
+![A card for Japan, 10 days, at least 20 GB, with three plans side by side: lowest price, more data and unlimited, each with its price and provider](images/trip.png)
 
-**Every plan has a link.** It opens the plan on esimradar.com, marked "The plan you
-were shown", with its details side by side:
+**Then you ask about one plan**, and Claude looks up the details: when the days start,
+when a day ends, the hotspot limit, the top speed, the networks, calls and texts. What
+the provider does not state is named, not guessed:
 
-![The Bzzsim plan for Japan on esimradar.com: 30 GB sold as daily data, 30 days, $7.93, with its details in three columns called The eSIM, What works and The price](images/plan-details.png)
+![A card for one plan with its price, its details in rows, a line that lists what the provider does not state, and the day it was last checked](images/plan.png)
 
-You can also ask what data costs in a country before you look at plans. Claude answers
-with the figures and a link to the country's page. The prices at the top of that page
-come from providers we recommend, and we earn a commission if you buy there. The full
-list is below them:
-
-![The Thailand page on esimradar.com, with the lowest price of 10 GB and of a week of unlimited data from the providers eSIMradar recommends, and three plans from partner providers](images/thailand-page.jpg)
+**Every plan has a link** to its page on esimradar.com, where you can compare it with
+the others.
 
 ## Try asking
 
 | You want to | Say something like |
 |---|---|
-| Find a plan | "Find me an eSIM for two weeks in Japan with about 10 GB" |
-| Stay under a budget | "10 days in Portugal, just maps and messages, under 15 dollars" |
-| Know the price level | "What does mobile data cost in Thailand?" |
+| Plan a trip | "10 days in Japan with 20 GB" |
+| Use one eSIM in several countries | "Two weeks in France, Italy and Spain on one eSIM" |
+| Compare a list | "Show me 5G plans for Portugal under 15 dollars" |
 | Use your laptop too | "Which plans for Italy let me share the data with my laptop?" |
-| Visit several countries | "I'm visiting Singapore, Malaysia and Thailand. Is there one plan for all three?" |
+| Make phone calls | "I need an eSIM for Turkey that includes calls" |
+| Know the price level | "What does mobile data cost in Thailand?" |
 | Understand "unlimited" | "Does this unlimited plan slow down after some data?" |
-| Check a provider | "Is Airalo any good, and how many countries does it cover?" |
+| Check a provider | "Does Airalo give refunds, and can I move the eSIM to a new phone?" |
 
 In Claude Code you can also start the skill yourself:
 
@@ -91,23 +86,25 @@ no scripts, no hooks and nothing to download or build. It has two parts:
 - **One skill**, `compare-esim-plans`, a text file that tells Claude when to use the
   server and how to present the answers.
 
-An app that can show cards may draw a search result as one. The card comes from the
-same server and loads provider logos and flags from esimradar.com.
+An app that can show cards may draw a trip, a list, a plan or a provider as one. The
+card comes from the same server and loads provider logos and flags from esimradar.com.
 
-The server has four tools. All of them only read, and none of them can change
+The server has six tools. All of them only read, and none of them can change
 anything.
 
 | Tool | What it answers |
 |---|---|
-| `search_esim_plans` | A ranked short list for a destination: data, days, total price in USD and price per gigabyte. Filters: data, days, budget, unlimited, 5G, hotspot, top-up, no ID check and instant activation. |
-| `get_esim_plan` | One plan in detail: when it slows down, data per day or in total, when the days start where the provider says so, and the countries of a regional plan. |
+| `plan_esim_trip` | Up to three plans that last a whole trip: the lowest price with enough data, more data for a little more, and unlimited. For one to four countries, with one eSIM that works in all of them. |
+| `search_esim_plans` | A ranked short list for a country or region: data, days, total price in USD and price per gigabyte. Filters: data, days, budget, unlimited, 5G, hotspot, top-up, no ID check, instant activation, calls and texts. |
+| `get_esim_plan` | Everything known about one plan, and what its provider does not state. |
 | `get_destination_overview` | What data costs in a country or region: number of plans and providers, lowest price, median price per gigabyte, and whether unlimited plans exist. |
-| `get_esim_provider` | One provider: countries, number of plans, and the reader rating with the number of reviews. Only providers we have an affiliate relationship with have a profile. |
+| `get_esim_provider` | One provider: countries, number of plans, reader reviews, and what is known about refunds, support, moving to a new phone and ways to pay. Works for every provider we list. |
+| `get_esim_voucher_codes` | Codes that providers gave us, only when you ask for one. |
 
 ## What is sent, and what is not
 
-Claude sends the server the question it needs answered: a destination, and the
-filters that fit, such as days, data or a budget. For one plan or one provider it
+Claude sends the server the question it needs answered: one or more destinations, and
+what fits, such as days, data or a budget. For one plan or one provider it
 sends the plan's id or the provider's name. No tool has a field for your name, your
 account, your device or your own location, and your conversation is not sent.
 
@@ -121,18 +118,19 @@ section about questions that come from assistants.
 - **Prices are in USD and published weekly**, from the providers' own catalogues. An
   older price comes with the day it was last confirmed. Check the final price on the
   provider's page before you buy.
-- **Results for a country are ranked over everything we list there**, and one
-  provider cannot fill the short list while others have matching plans. A large
-  region such as Asia is cut to 5,000 plans, and the providers we recommend, most of
-  them partners, are sure of more places in it. For one country, ask about that
-  country.
+- **For a country, every plan we list there is searched.** In a list, one provider
+  cannot fill the first places while others have matching plans.
+- **For a region such as Asia, a part is searched:** the best plans by rank, the
+  lowest prices and an equal share from every provider. The answer says how many. When
+  you know the countries, name them.
 - **"Unlimited" often slows down.** Many unlimited plans are fast up to an amount per
   day and slower after that. Claude tells you the amount where the provider states it.
 - **Data and days are minimums.** A plan for thirty days is a correct answer for a
   trip of five.
-- **A missing fact reads as a no.** 5G, hotspot, top-up and the ID check are only
-  marked where the provider states them. Check the provider's page when one of them
-  decides your purchase.
+- **"Not stated" is not a no.** It means that we do not know. Check the provider's page
+  when that fact decides your purchase.
+- **A provider's rules carry the day they were checked.** They are its own rules and
+  can change.
 
 ## About eSIMradar, and how it earns money
 
@@ -140,13 +138,14 @@ section about questions that come from assistants.
 does not sell eSIMs. Every plan links to its page on esimradar.com, and from there
 to the provider that sells it. Nothing can be bought through this plugin.
 
-eSIMradar earns an affiliate commission when a reader buys through the site. On the
-website, that decides which plans the Recommended tab puts forward, and partners who
-pay us more can rank a little higher there. It never decides the order of the
-results these tools return, and for one country it does not decide which plans are
-searched either. For a large region it does have an effect: only 5,000 plans are
-searched there, and the providers we recommend are sure of more places among them.
-The full rules are in [how we rank](https://esimradar.com/ranking).
+**We earn a commission** when someone buys from some of these providers through our
+site. For the answers you get here that changes nothing: it does not decide which plans
+or providers appear, nor their order, nor who wins a tie.
+
+Our website works differently. Its Recommended tab shows plans from partners, and a
+commission can lift a plan a little there. The site says so where it happens, and in
+[how we rank](https://esimradar.com/ranking). The pages that these answers link to are
+pages of that website.
 
 ## Questions and problems
 
