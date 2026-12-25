@@ -8,9 +8,9 @@
   "plugins": [
     {
       "name": "esimradar",
-      "source": "./plugin/claude-code",
+      "source": "./",
       "displayName": "eSIMradar",
-      "description": "Compare prepaid travel eSIM data plans for almost any country or region. Search by destination, data allowance, trip length, price and features; read coverage, fair-use limits and provider standing.",
+      "description": "Compare prepaid travel eSIM data plans for almost any country or region. Search by destination, data, trip length, price and features, then check what a plan covers and when it slows down.",
       "author": {
         "name": "eSIMradar",
         "url": "https://esimradar.com"
