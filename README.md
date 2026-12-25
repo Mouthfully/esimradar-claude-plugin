@@ -39,8 +39,9 @@ were shown", with its details side by side:
 ![The Bzzsim plan for Japan on esimradar.com: 30 GB sold as daily data, 30 days, $7.93, with its details in three columns called The eSIM, What works and The price](images/plan-details.png)
 
 You can also ask what data costs in a country before you look at plans. Claude answers
-with the figures and a link to the country's page. The prices at the top of that page come from providers we recommend,
-and we earn a commission if you buy there. The full list is below them:
+with the figures and a link to the country's page. The prices at the top of that page
+come from providers we recommend, and we earn a commission if you buy there. The full
+list is below them:
 
 ![The Thailand page on esimradar.com, with the lowest price of 10 GB and of a week of unlimited data from the providers eSIMradar recommends, and three plans from partner providers](images/thailand-page.jpg)
 
