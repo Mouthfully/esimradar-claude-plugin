@@ -11,7 +11,7 @@ providers' own catalogues, are published weekly and are in USD.
 
 If the user invoked this skill directly, treat "$ARGUMENTS" as the trip they are
 describing and pull the destination, trip length and data need out of it. Ask for
-a destination only if there genuinely is not one.
+a destination only if the user has given none.
 
 ## The tools
 
@@ -41,8 +41,9 @@ It also takes the `features` listed under the next heading.
 - "Somewhere in Europe" is one region on its own. Its plans may leave countries out, so
   say so, and check `alsoCovers` in `get_esim_plan` once the countries are known.
 - Five countries or more: ask for the four longest stays, then check the others in
-  `alsoCovers`. The list is empty for global plans, and when it could not be read: then
-  send the user to the plan's page.
+  `alsoCovers`. That list can be cut short, and is empty for global plans or when it could
+  not be read. When it is shorter than the plan's `countryCount`, a missing country is
+  unknown, not "not covered": send the user to the plan's page.
 - `tripDataGb` is what the plan gives at full speed over the trip. Null means that the
   provider states no daily limit, which is not a promise that there is none.
 - When the user gave no amount of data, the answer assumes one. Say which, and offer to
