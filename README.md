@@ -50,7 +50,7 @@ the others.
 | Make phone calls | "I need an eSIM for Turkey that includes calls" |
 | Know the price level | "What does mobile data cost in Thailand?" |
 | Understand "unlimited" | "Does this unlimited plan slow down after some data?" |
-| Check a provider | "Does Airalo give refunds, and can I move the eSIM to a new phone?" |
+| Check a provider | "What do readers say about Airalo?" |
 
 In Claude Code you can also start the skill yourself:
 

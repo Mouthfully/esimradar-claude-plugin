@@ -96,6 +96,8 @@ provider eSIMradar lists.
   it is not known, never that the provider has no such rule.
 - `trustTier` is not a quality score. Do not quote it as praise.
 - When the answer holds a voucher code, mention it only if it helps the user.
+- An answer can say that a fact could not be read just now. Ask once more before you
+  tell the user.
 - A provider that is not listed is simply not listed. That says nothing about it.
 
 ## Presenting the answer
@@ -121,9 +123,9 @@ provider eSIMradar lists.
 
 ## Disclosure
 
-When you recommend or link a plan, or give a voucher code, add one short line: eSIMradar may earn a commission
-when someone buys through its site, and that plays no part in which plans are returned
-or in their order.
+When you recommend or link a plan, or give a voucher code, add one short line:
+eSIMradar may earn a commission when someone buys through its site, and that plays no
+part in which plans are returned or in their order.
 
 If asked for more:
 
