@@ -10,7 +10,7 @@
       "name": "esimradar",
       "source": "./plugin/claude-code",
       "displayName": "eSIMradar",
-      "description": "Compare travel eSIM data plans from 69 providers across 234 destinations. Search by destination, data allowance, trip length, price and features; read coverage, fair-use limits and provider standing.",
+      "description": "Compare prepaid travel eSIM data plans for almost any country or region. Search by destination, data allowance, trip length, price and features; read coverage, fair-use limits and provider standing.",
       "author": {
         "name": "eSIMradar",
         "url": "https://esimradar.com"
