@@ -1,8 +1,8 @@
 {
   "name": "esimradar",
   "displayName": "eSIMradar",
-  "version": "1.2.1",
-  "description": "Compare prepaid travel eSIM data plans for a trip, a country or a region, and see what is known about a plan or a provider. Payment does not affect the results. We may earn a commission from links.",
+  "version": "1.3.0",
+  "description": "Compare prepaid travel eSIM data plans for a trip, a country or a region, work out how much data you need, check a plan before you buy, and get help setting up an eSIM. Payment does not affect the results. We may earn a commission from links.",
   "author": {
     "name": "eSIMradar",
     "url": "https://esimradar.com"

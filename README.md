@@ -7,7 +7,8 @@ Say where you are going, for how long and what you need data for. You get up to 
 plans that last the whole trip, each with the rule that chose it. Or ask for a list,
 and filter it by data, days, budget, 5G, hotspot, calls and more. Then ask about one
 plan or one provider, and Claude tells you what is known and what the provider does
-not say.
+not say. Claude can also work out how much data you need,
+and help you set up an eSIM or fix one that does not connect.
 
 **Payment plays no part in which plans you see or in their order.** That is decided by
 price, data, days and what you asked for, over every provider we list. We may earn a
@@ -51,8 +52,11 @@ the others.
 | Know the price level | "What does mobile data cost in Thailand?" |
 | Understand "unlimited" | "Does this unlimited plan slow down after some data?" |
 | Check a provider | "What do readers say about Airalo?" |
+| Know how much data you need | "How many GB do I need for 10 days in Italy with maps and Instagram?" |
+| Check a plan before you pay | "Does this plan fit two weeks in Vietnam, and what is the catch?" |
+| Set up or fix an eSIM | "My eSIM has full bars but nothing loads. What now?" |
 
-In Claude Code you can also start the skill yourself:
+In Claude Code you can also start a skill yourself, for example:
 
 ```
 /esimradar:compare-esim-plans 10 days in Portugal, maps and messages, under 15 dollars
@@ -83,8 +87,18 @@ no scripts, no hooks and nothing to download or build. It has two parts:
 - **One remote MCP server**, `https://esimradar.com/mcp`, run by eSIMradar and
   declared in `.mcp.json`. It needs no account, no key and no sign in, and it is the
   only one the plugin connects to.
-- **One skill**, `compare-esim-plans`, a text file that tells Claude when to use the
-  server and how to present the answers.
+- **Four skills**, text files that tell Claude when to use the server, what to check and
+  how to present the answers:
+
+| Skill | What it helps with |
+|---|---|
+| `compare-esim-plans` | Finding and comparing plans, and asking about a provider. |
+| `estimate-trip-data` | Working out how many GB a trip needs, with the sum shown, then finding plans of that size. |
+| `check-esim-before-buying` | Checking one plan: does it fit the trip, what are the catches, and what is not stated. |
+| `set-up-travel-esim` | Installing an eSIM on iPhone, Pixel or Galaxy, switching it on after landing, and fixing one that does not connect. |
+
+The steps and the data figures in these skills come mostly from the guides on
+[esimradar.com](https://esimradar.com/blog). Menus and apps change, so take them as a guide.
 
 An app that can show cards may draw a trip, a list, a plan or a provider as one. The
 card comes from the same server and loads provider logos and flags from esimradar.com.
@@ -165,6 +179,6 @@ plan you bought, ask the provider that sold it.
 [Terms](https://esimradar.com/terms) |
 [Licence](https://github.com/Mouthfully/esimradar-claude-plugin/blob/main/LICENSE)
 
-The MIT licence covers this plugin: the manifests, the skill and this file. It does
+The MIT licence covers this plugin: the manifests, the skills and this file. It does
 not cover the eSIMradar name and logo, esimradar.com, or the catalogue and the
 service the tools read.

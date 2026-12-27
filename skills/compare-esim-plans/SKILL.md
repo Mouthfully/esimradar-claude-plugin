@@ -72,6 +72,8 @@ It also takes the `features` listed under the next heading.
   sorted by price is not strictly in price order.
 - `dataGb` and `durationDays` are **floors, not equalities**. A thirty-day plan is a
   correct answer for a five-day trip. Sorting by `days` puts the **longest** first.
+- Some plans have no end date, pay as you go credit among them. Their `durationDays`
+  reads 365: say "no end date", never a number of days.
 - Unlimited plans pass every `dataGb` floor. Multiply the daily amount at full speed
   by the days of the trip. When that is less than the user asked for, say so.
 - `limit` defaults to 6 and caps at 10.
