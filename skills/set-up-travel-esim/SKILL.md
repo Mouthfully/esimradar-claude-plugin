@@ -15,8 +15,11 @@ only once, so a working plan can be lost.
 
 1. Check when the plan's days start. On most plans that is the first connection abroad,
    so installing early costs nothing. If they start at installation, install after
-   landing, on wifi. If they start at purchase, buy on the day of travel. An unused plan can
-   also expire after some weeks or months, so check that date.
+   landing, on wifi. If they start at purchase, buy on the day of travel. If the start is
+   not clear, ask the provider before installing. An unused plan can also expire, or start
+   by itself, some weeks or months after you buy it, even with the line off, so check that
+   date. Turkey is an exception: many eSIM shops and apps do not open there, so buy and
+   install before the flight, with enough data for the whole stay.
 2. Check the phone: dial `*#06#`. An EID number means that it takes an eSIM. No
    EID is not yet a no: look for "Add eSIM" in the SIM settings. A phone locked to a carrier
    can refuse it.

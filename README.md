@@ -7,7 +7,8 @@ Say where you are going, for how long and what you need data for. You get up to 
 plans that last the whole trip, each with the rule that chose it. Or ask for a list,
 and filter it by data, days, budget, 5G, hotspot, calls and more. Then ask about one
 plan or one provider, and Claude tells you what is known and what the provider does
-not say.
+not say. Claude can also work out how much data you need,
+and help you set up an eSIM or fix one that does not connect.
 
 **Payment plays no part in which plans you see or in their order.** That is decided by
 price, data, days and what you asked for, over every provider we list. We may earn a

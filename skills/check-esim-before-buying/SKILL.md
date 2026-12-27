@@ -28,11 +28,12 @@ stated, so go by that.
 
 | Question | What to look at |
 |---|---|
-| Long enough? | Days of the plan against days of the trip |
+| Long enough? | Days of the plan against days of the trip. 365 can also stand for no end date: the text of the answer says so, and then say "no end date" |
 | Works everywhere? | For several countries, `alsoCovers`. That list can be cut short, and is empty for global plans. When it is shorter than `countryCount`, a missing country is unknown. When `countryCount` is 1, the plan works only in the country it was found under |
 | Enough data? | The total, or the amount per day. With a daily amount, tell the user to ask whether unused data carries over |
 | Really unlimited? | The daily amount at full speed (`fairUseDailyMb`). When it is null, read the text of the answer: the name of the plan may give a daily amount. If no limit is stated, that is not a promise that there is none |
-| When do the days start? | On first use: install at home, then leave the line off until landing, because a plan that covers the home country can start there. On installation: install after landing, on wifi. On purchase: buy on the day of travel |
+| When do the days start? | On first use: install at home, then leave the line off until landing, because a plan that covers the home country can start there. On installation: install after landing, on wifi. On purchase: buy on the day of travel. Not stated: ask the provider before installing |
+| Buying early? | "Start within" in the text of the answer is how many days after buying the plan can still be started. After that it can expire or start by itself. Not stated: ask the provider, or buy shortly before the trip |
 | Laptop on the hotspot? | Whether it is allowed, and any limit |
 | Calls and texts? | Many travel eSIMs are data only |
 | ID needed? | Some plans ask for a passport or other ID before they work |
