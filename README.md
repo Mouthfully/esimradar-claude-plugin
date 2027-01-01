@@ -108,10 +108,11 @@ what fits, such as days, data or a budget. For one plan or one provider it
 sends the plan's id or the provider's name. No tool has a field for your name, your
 account, your device or your own location, and your conversation is not sent.
 
-We count how often each tool is used per day, by which assistant, and whether there was
-an answer. Nothing of your question is kept. Our web host keeps ordinary request logs, as
-it does for any website. In Claude Code the request comes from your own computer, so that log
-holds your IP address. The [privacy policy](https://esimradar.com/privacy) has a
+We keep a daily count: how often each tool was used, by which assistant (ChatGPT,
+Claude, Codex or another), and whether there was an answer. Nothing about your
+question goes into that count. Our web host also keeps ordinary request logs, as it
+does for any website. In Claude Code the request comes from your own computer, so that
+log holds your IP address. The [privacy policy](https://esimradar.com/privacy) has a
 section about questions that come from assistants.
 
 ## How to read the results
